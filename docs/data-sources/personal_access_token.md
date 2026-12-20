@@ -16,7 +16,7 @@ Forgejo personal access token data source.
 terraform {
   required_providers {
     forgejo = {
-      source = "registry.terraform.io/jamesbraid/forgejo"
+      source = "registry.terraform.io/oddparts/forgejo"
     }
   }
 }

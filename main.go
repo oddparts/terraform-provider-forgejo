@@ -34,7 +34,7 @@ func main() {
 	flag.Parse()
 
 	opts := providerserver.ServeOpts{
-		Address: "registry.terraform.io/jamesbraid/forgejo",
+		Address: "registry.terraform.io/oddparts/forgejo",
 		Debug:   debug,
 	}
 

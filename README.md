@@ -1,9 +1,9 @@
 # Terraform Provider for Forgejo
 
-![Tests](https://github.com/jamesbraid/terraform-provider-forgejo/actions/workflows/test.yml/badge.svg)
-![Release](https://github.com/jamesbraid/terraform-provider-forgejo/actions/workflows/release.yml/badge.svg)
-![Version](https://img.shields.io/github/v/release/jamesbraid/terraform-provider-forgejo?logo=terraform&label=Version)
-![License](https://img.shields.io/github/license/jamesbraid/terraform-provider-forgejo?logo=github&label=License)
+![Tests](https://github.com/oddparts/terraform-provider-forgejo/actions/workflows/test.yml/badge.svg)
+![Release](https://github.com/oddparts/terraform-provider-forgejo/actions/workflows/release.yml/badge.svg)
+![Version](https://img.shields.io/github/v/release/oddparts/terraform-provider-forgejo?logo=terraform&label=Version)
+![License](https://img.shields.io/github/license/oddparts/terraform-provider-forgejo?logo=github&label=License)
 
 This repository contains a [Terraform](https://www.terraform.io/) and [OpenTofu](https://opentofu.org/) provider for [Forgejo](https://forgejo.org/) — self-hosted lightweight software forge.
 The project is based on the awesome [Forgejo SDK for Go](https://codeberg.org/mvdkleijn/forgejo-sdk) by [Martijn van der Kleijn](https://vanderkleijn.net/).
@@ -64,7 +64,7 @@ Import the provider into your Terraform/OpenTofu configuration:
 terraform {
   required_providers {
     forgejo = {
-      source  = "registry.terraform.io/jamesbraid/forgejo"
+      source  = "registry.terraform.io/oddparts/forgejo"
       version = "~> 1.7.0"
     }
   }
@@ -77,8 +77,20 @@ address with `tofu providers`. OpenTofu and Terraform may have stored
 different registry hosts. Use the command that matches your state:
 
 ```shell
-tofu state replace-provider registry.terraform.io/svalabs/forgejo registry.terraform.io/jamesbraid/forgejo
-tofu state replace-provider registry.opentofu.org/svalabs/forgejo registry.terraform.io/jamesbraid/forgejo
+tofu state replace-provider registry.terraform.io/svalabs/forgejo registry.terraform.io/oddparts/forgejo
+tofu state replace-provider registry.opentofu.org/svalabs/forgejo registry.terraform.io/oddparts/forgejo
+```
+
+Releases 1.7.0 and 1.7.1 were also published as `jamesbraid/forgejo`.
+Changing `source` alone is not enough for a workspace on that address:
+OpenTofu still looks up the address its state names, and init fails. Back
+up the state, move it to the new address, then change `source` and run
+`tofu init -upgrade`. `tofu plan` then shows no changes.
+
+```shell
+tofu state replace-provider -auto-approve \
+  registry.terraform.io/jamesbraid/forgejo \
+  registry.terraform.io/oddparts/forgejo
 ```
 
 There are two methods for authenticating to the Forgejo API: using an API token, or with username and password.

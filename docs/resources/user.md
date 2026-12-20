@@ -19,7 +19,7 @@ Forgejo user resource.
 terraform {
   required_providers {
     forgejo = {
-      source = "registry.terraform.io/jamesbraid/forgejo"
+      source = "registry.terraform.io/oddparts/forgejo"
     }
   }
 }

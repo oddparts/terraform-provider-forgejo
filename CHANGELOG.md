@@ -1,3 +1,9 @@
+## Unreleased
+
+PACKAGING:
+
+- Publish the provider under `registry.terraform.io/oddparts/forgejo`. The source repository moved to the oddparts organization, and later releases go out only under the new address. Changing `source` alone is not enough: OpenTofu still looks up the address the state names, and init fails. To move a workspace, back up its state, run `tofu state replace-provider -auto-approve registry.terraform.io/jamesbraid/forgejo registry.terraform.io/oddparts/forgejo`, set `source = "registry.terraform.io/oddparts/forgejo"`, and run `tofu init -upgrade`. `tofu plan` then shows no changes.
+
 ## 1.7.1 (December 14, 2026)
 
 FEATURES:
