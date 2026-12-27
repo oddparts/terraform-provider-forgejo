@@ -89,4 +89,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v3 => ../forgejo-sdk/forgejo
+replace codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v3 => codeberg.org/jamesbraid/forgejo-sdk/forgejo/v3 v3.0.1-0.20261227010826-526f78bc5ac7
