@@ -216,6 +216,7 @@ func branchProtectionTestModel() branchProtectionResourceModel {
 		BlockOnOfficialReviewRequests: types.BoolNull(),
 		BlockOnOutdatedBranch:         types.BoolNull(),
 		DismissStaleApprovals:         types.BoolNull(),
+		ApplyToAdmins:                 types.BoolNull(),
 	}
 }
 
@@ -322,4 +323,36 @@ func TestParseBranchProtectionImportID(t *testing.T) {
 		_, _, _, err := parseBranchProtectionImportID(id)
 		require.Error(t, err, id)
 	}
+}
+
+func TestBranchProtectionApplyToAdminsOptionsAndRead(t *testing.T) {
+	t.Parallel()
+
+	r := &branchProtectionResource{}
+	data := branchProtectionTestModel()
+	data.RuleName = types.StringValue("main")
+	data.ApplyToAdmins = types.BoolValue(true)
+
+	createOpt := r.toCreateOption(t.Context(), &data)
+	require.True(t, createOpt.ApplyToAdmins)
+
+	editOpt := r.toEditOption(t.Context(), &data)
+	require.NotNil(t, editOpt.ApplyToAdmins)
+	require.True(t, *editOpt.ApplyToAdmins)
+
+	var refreshed branchProtectionResourceModel
+	diags := r.from(&forgejo.BranchProtection{
+		RuleName:      "main",
+		ApplyToAdmins: true,
+	}, &refreshed)
+	require.False(t, diags.HasError(), "%v", diags)
+	require.True(t, refreshed.ApplyToAdmins.ValueBool())
+
+	var schemaResp resource.SchemaResponse
+	r.Schema(t.Context(), resource.SchemaRequest{}, &schemaResp)
+	require.False(t, schemaResp.Diagnostics.HasError(), "%v", schemaResp.Diagnostics)
+	attr, ok := schemaResp.Schema.Attributes["apply_to_admins"].(resourceschema.BoolAttribute)
+	require.True(t, ok)
+	require.True(t, attr.Optional)
+	require.True(t, attr.Computed)
 }
