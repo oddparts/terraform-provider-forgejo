@@ -93,6 +93,7 @@ func webhookResourceAttributes() map[string]schema.Attribute {
 					"pull_request_review_approved", "pull_request_review_comment",
 					"pull_request_review_rejected", "pull_request_review_request",
 					"pull_request_sync", "push", "release", "repository", "wiki",
+					"workflow_job_cancelled", "workflow_job_failure", "workflow_job_success",
 				)),
 			},
 		},
