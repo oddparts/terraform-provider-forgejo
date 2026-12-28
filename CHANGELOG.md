@@ -1,4 +1,14 @@
-## Unreleased
+## 1.8.0 (December 28, 2026)
+
+FEATURES:
+
+- `forgejo_branch_protection`: Add `apply_to_admins`, so a rule can bind repository administrators too.
+- Add `forgejo_tag_protection`, which limits who can create tags matching a pattern. Import uses `owner/repo/id`.
+- Add `forgejo_user_action_variable` for a user's own Actions variables. Import uses the variable's name.
+
+ENHANCEMENTS:
+
+- Webhook resources accept Forgejo 17's `workflow_job_success`, `workflow_job_failure` and `workflow_job_cancelled` events.
 
 PACKAGING:
 

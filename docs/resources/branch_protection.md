@@ -94,6 +94,7 @@ import {
 
 ### Optional
 
+- `apply_to_admins` (Boolean) Apply the branch protection rules to repository administrators.
 - `approvals_whitelist_teams` (Set of String) Whitelisted teams for reviewing. **Note**: This setting is only effective if `enable_approvals_whitelist` is `true`.
 - `approvals_whitelist_usernames` (Set of String) Whitelisted users for reviewing. **Note**: This setting is only effective if `enable_approvals_whitelist` is `true`.
 - `block_on_official_review_requests` (Boolean) Block merge on official review requests.
