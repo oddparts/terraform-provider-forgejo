@@ -1,3 +1,9 @@
+## 1.8.1 (December 29, 2026)
+
+BUG FIXES:
+
+- `forgejo_repository`: Setting `allow_manual_merge`, `autodetect_manual_merge` or `enable_prune` to `true` no longer fails with "Provider produced inconsistent result after apply". Forgejo accepts these settings but never returns them, so the provider now keeps the configured value. When one isn't set in the configuration, updates leave Forgejo's value alone; 1.8.0 and earlier switched it off.
+
 ## 1.8.0 (December 28, 2026)
 
 FEATURES:
