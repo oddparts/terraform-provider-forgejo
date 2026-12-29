@@ -180,14 +180,17 @@ func (m *repositoryResourceModel) from(r *forgejo.Repository) {
 	m.Internal = types.BoolValue(r.Internal)
 	m.MirrorInterval = types.StringValue(r.MirrorInterval)
 	m.MirrorUpdated = types.StringValue(r.MirrorUpdated.Format(time.RFC3339))
-	m.AllowManualMerge = types.BoolValue(r.AllowManualMerge)
-	m.AutodetectManualMerge = types.BoolValue(r.AutodetectManualMerge)
 	m.DefaultDeleteBranchAfterMerge = types.BoolValue(r.DefaultDeleteBranchAfterMerge)
 	m.AllowFastForwardOnly = types.BoolValue(r.AllowFastForwardOnly)
 	m.AllowRebaseUpdate = types.BoolValue(r.AllowRebaseUpdate)
 	m.DefaultAllowMaintainerEdit = types.BoolValue(r.DefaultAllowMaintainerEdit)
 	m.DefaultUpdateStyle = types.StringValue(r.DefaultUpdateStyle)
-	m.EnablePrune = types.BoolValue(r.EnablePrune)
+	// Forgejo accepts these but never returns them, so keep the configured value.
+	for _, v := range []*types.Bool{&m.AllowManualMerge, &m.AutodetectManualMerge, &m.EnablePrune} {
+		if v.IsUnknown() {
+			*v = types.BoolNull()
+		}
+	}
 	m.GloballyEditableWiki = types.BoolValue(r.GloballyEditableWiki)
 	m.WikiBranch = types.StringValue(r.WikiBranch)
 
@@ -246,14 +249,20 @@ func (m *repositoryResourceModel) to(o *forgejo.EditRepoOption) {
 		o.MirrorInterval = m.MirrorInterval.ValueStringPointer()
 	}
 
-	o.AllowManualMerge = m.AllowManualMerge.ValueBoolPointer()
-	o.AutodetectManualMerge = m.AutodetectManualMerge.ValueBoolPointer()
+	if !m.AllowManualMerge.IsUnknown() {
+		o.AllowManualMerge = m.AllowManualMerge.ValueBoolPointer()
+	}
+	if !m.AutodetectManualMerge.IsUnknown() {
+		o.AutodetectManualMerge = m.AutodetectManualMerge.ValueBoolPointer()
+	}
 	o.DefaultDeleteBranchAfterMerge = m.DefaultDeleteBranchAfterMerge.ValueBoolPointer()
 	o.AllowFastForwardOnly = m.AllowFastForwardOnly.ValueBoolPointer()
 	o.AllowRebaseUpdate = m.AllowRebaseUpdate.ValueBoolPointer()
 	o.DefaultAllowMaintainerEdit = m.DefaultAllowMaintainerEdit.ValueBoolPointer()
 	o.DefaultUpdateStyle = m.DefaultUpdateStyle.ValueStringPointer()
-	o.EnablePrune = m.EnablePrune.ValueBoolPointer()
+	if !m.EnablePrune.IsUnknown() {
+		o.EnablePrune = m.EnablePrune.ValueBoolPointer()
+	}
 	o.GloballyEditableWiki = m.GloballyEditableWiki.ValueBoolPointer()
 
 	if m.WikiBranch.ValueString() != "" {
