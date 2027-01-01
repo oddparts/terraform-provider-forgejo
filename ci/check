@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export GOMODCACHE=/opt/gomod GOPATH=/tmp/gopath GOCACHE=/tmp/gocache
+export GOLANGCI_LINT_CACHE=/tmp/glc GOPROXY=off GOSUMDB=off
+export GOMAXPROCS="${CI_CPUS:-2}"
+mkdir -p "$GOPATH" "$GOCACHE" "$GOLANGCI_LINT_CACHE"
+
+go build -v ./...
+go vet ./...
+
+# The test harness names the provider under registry.terraform.io unless told
+# otherwise, and OpenTofu fails to start it there.
+TF_ACC_TERRAFORM_PATH="$(command -v tofu)" \
+TF_ACC_PROVIDER_HOST=registry.opentofu.org \
+TF_ACC_PROVIDER_NAMESPACE=hashicorp \
+  go test -cover -timeout 10m ./...
+
+golangci-lint run
